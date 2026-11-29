@@ -1,0 +1,21 @@
+/* Test yourself questions for "Can you feed 10 friends for $50?" Steps are 1-based story steps. */
+TestYourself.mount({lab:'FinanceLab',id:'holiday',title:'Raider FinanceLab · Can you feed 10 friends for $50?',el:'#ty',scrollTo:'#story',go:i=>window.Story.go(i),
+ questions:[
+ {q:'A gallon of milk went from $3.80 to $4.18. What is the percent change?',answer:10,tol:.3,unit:'%',
+  hint:v=>Math.abs(v-.38)<.05?'That is the change in dollars. Divide it by the old price, then × 100.':'(4.18 − 3.80) ÷ 3.80 × 100.',step:2,stepName:'percent change',
+  why:'0.38 ÷ 3.80 = 0.10, so +10%.'},
+ {q:'Concert tickets went from $80 to $68. What is the percent change?',answer:-15,tol:.3,unit:'%',
+  hint:'(new − old) ÷ old: the change is negative.',step:2,stepName:'percent change',
+  why:'(68 − 80) ÷ 80 = −12 ÷ 80 = −0.15, so −15%: a price drop.'},
+ {q:'Item A rose from $2 to $3. Item B rose from $50 to $52. Which rose by the bigger percent?',choices:['Item A (50%)','Item B (4%)','They rose the same','Item B, because it rose more dollars'],answer:0,
+  hint:'Divide each change by its own old price.',step:2,stepName:'percent change',
+  why:'A: 1 ÷ 2 = 50%. B: 2 ÷ 50 = 4%. Fewer dollars can still be a much bigger percent.'},
+ {q:'Cereal: 12 oz for $3.60 or 20 oz for $5.40. What is the lower price per ounce, in dollars?',answer:.27,tol:.005,unit:'$ per oz',
+  hint:'3.60 ÷ 12 and 5.40 ÷ 20. Which is smaller?',step:3,stepName:'unit price',
+  why:'12 oz: $0.30 per oz. 20 oz: $0.27 per oz. Here the bigger box is the better deal, but you only know by dividing.'},
+ {q:'Your cart is $57.67 with a $50 budget. Which single swap gets you closest to fitting?',choices:['The turkey ($23.68 → $15.84)','Whipped cream ($3.49 → $2.29)','Green beans ($2.29 → $1.49)','Cranberries ($2.99 → $2.49)'],answer:0,
+  hint:'You need to save $7.67. Which swap saves the most?',step:4,stepName:'make it fit',
+  why:'The turkey swap saves $7.84, enough on its own: $57.67 − $7.84 = $49.83. Start with the biggest-price item.'},
+ {q:'Why couldn’t BLS report how much grocery prices changed from October 2025 to October 2026?',choices:['October 2025 prices were never collected, so there was no starting number','Prices did not change','October is always skipped','The numbers were too big to print'],answer:0,
+  hint:'Percent change needs which number in the denominator?',step:5,stepName:'who measures prices',
+  why:'Percent change divides by the old value. With no October 2025 prices (collected during the shutdown), there was nothing to divide by.'}]});
