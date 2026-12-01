@@ -1,0 +1,25 @@
+/* Test yourself questions for "Could you stay calm in a crash?" Steps are 1-based story steps.
+   Facts in questions 6 and 7 were computed from market-data.js (Dec 1, 2026). */
+TestYourself.mount({lab:'FinanceLab',id:'market',title:'Raider FinanceLab · Could you stay calm in a crash?',el:'#ty',scrollTo:'#story',go:i=>window.Story.go(i),
+ questions:[
+ {q:'You keep 60% of your money in the market and 40% in cash. In one bad month the market falls 30% and cash earns 0.3%. By what percent does your total change?',answer:-17.88,tol:.3,unit:'%',
+  hint:v=>Math.abs(v+30)<1?'That is the market’s change. Only 60% of your money took that hit.':'0.60 × (−30%) + 0.40 × (+0.3%).',step:2,stepName:'your mix',
+  why:'0.60 × (−30) = −18, and 0.40 × 0.3 = +0.12. Together: −17.88%, so a bit less than 18%.'},
+ {q:'Your fund falls 40%. What percent gain does it need to get back to where it started?',answer:66.7,tol:.5,unit:'%',
+  hint:v=>Math.abs(v-40)<1?'40% of the smaller, lower amount is not enough. Use 1 ÷ (1 − 0.40) − 1.':'1 ÷ (1 − 0.40) − 1.',step:4,stepName:'the gain needed to get back',
+  why:'After a 40% drop, 0.60 of the money is left. 1 ÷ 0.60 = 1.667, so it needs a 66.7% gain.'},
+ {q:'$1,000 falls 50% one year and rises 50% the next. How much do you have?',choices:['$750','$1,000','$1,250','$500'],answer:0,
+  hint:'Do one year at a time: half of $1,000, then add half of what is left.',step:4,stepName:'the gain needed to get back',
+  why:'$1,000 × 0.5 = $500. Then $500 × 1.5 = $750. The 50% gain is measured from the smaller amount, so it does not undo the 50% drop.'},
+ {q:'$1,000 grows to $8,000 over 20 years. What growth rate per year is that, in percent?',answer:10.96,tol:.2,unit:'%',
+  hint:v=>Math.abs(v-35)<1||Math.abs(v-40)<1?'Dividing the 700% total gain by 20 ignores growth on growth. Use (8,000 ÷ 1,000)^(1/20) − 1.':'(end ÷ start)^(1 ÷ years) − 1 = 8^(1/20) − 1.',step:5,stepName:'every stretch since 1934',
+  why:'8^(1/20) = 1.1096, so about 11.0% a year. Check: 1.1096 multiplied by itself 20 times is 8.'},
+ {q:'Person B sold after a 20% drop and bought back once the market reached its old high. Why did B usually end with less than Person A?',choices:['B sold near the bottom and only bought back after the market had already climbed all the way back, so B missed that whole climb','B paid a fee every month','Cash lost money every month','B bought at the very top on purpose'],answer:0,
+  hint:'Look at where B’s line goes flat in the reveal, and what the market did during that flat stretch.',step:4,stepName:'the reveal',
+  why:'B was in cash from the moment of selling until the market was back at its old high. Everything the market gained from B’s sale point back up to that high, B missed. Across all 73 twenty-year stretches since 1934, A ended ahead in 71 and tied in 2 (the market never fell 20%, so B never sold).'},
+ {q:'Treasury bills (cash) never lost dollars in any month since 1934. Why can holding only cash for 20 years still be risky?',choices:['Prices can rise faster than the interest: cash lost buying power in 23 of the 73 twenty-year stretches','Banks can take the cash back','Cash loses dollars when the stock market falls','There is no risk at all'],answer:0,
+  hint:'In step 5, switch to Cash and then to After inflation.',step:5,stepName:'every stretch since 1934',
+  why:'From 1934 to 2025, T-bills paid about 3.5% a year and prices also rose about 3.5% a year. In 23 of 73 twenty-year stretches, the cash bought less at the end than at the start.'},
+ {q:'Since 1934, 23 of the 92 one-year stretches of stocks lost money. How many of the 73 twenty-year stretches lost money (before inflation)?',choices:['0','About 23','About half','All 73'],answer:0,
+  hint:'In step 5, slide the length to 20 years and read the count.',step:5,stepName:'every stretch since 1934',
+  why:'None. The worst 20-year stretch still grew about 5.7% a year. The drops were still inside those stretches; over 20 years the climbs outlasted them. The past does not promise the future, but it shows why time matters.'}]});
