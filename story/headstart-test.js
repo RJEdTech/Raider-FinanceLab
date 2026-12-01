@@ -1,0 +1,21 @@
+/* Test yourself questions for "Who gets a head start?" Steps are 1-based story steps. Rules as of Dec 1, 2026. */
+TestYourself.mount({lab:'FinanceLab',id:'headstart',title:'Raider FinanceLab · Who gets a head start?',el:'#ty',scrollTo:'#story',go:i=>window.Story.go(i),
+ questions:[
+ {q:'A 16-year-old earns $3,200 at a summer job in 2026. A parent wants to put $7,500 into the teen’s Roth IRA. What is the most that can go in for 2026?',answer:3200,tol:1,unit:'$',
+  hint:v=>Math.abs(v-7500)<1?'$7,500 is the yearly limit, but there is a second limit too.':'The limit is $7,500 or what the teen earned, whichever is less.',step:3,stepName:'your first paycheck',
+  why:'The cap is the smaller of $7,500 and the teen’s own earned income: $3,200. The parent may supply the money, but not more than the teen earned.'},
+ {q:'Which child gets the Treasury’s $1,000 Trump Account deposit?',choices:['A U.S. child born in 2026 whose parent signs up for it','A 16-year-old born in 2010','Any child under 18 automatically','Only children from low-income families'],answer:0,
+  hint:'It depends on the birth year, and someone has to sign up.',step:2,stepName:'the $1,000 account',
+  why:'The $1,000 goes to enrolled children born from 2025 through 2028, when a parent makes the election. Older children can have an account but get no $1,000.'},
+ {q:'A dollar grows 7% a year, after prices, for 65 years. About how many dollars is it worth? (1.07 to the 65th power)',answer:81.3,tol:1.5,unit:'dollars',
+  hint:'Use (1.07)^65 on a calculator.',step:4,stepName:'22 or 32',
+  why:'1.07^65 ≈ 81.3. Every dollar put in at birth is worth about $81 at 65 at that rate.'},
+ {q:'Same 7% a year, but the dollar goes in at 32 and sits 33 years. About how much is it worth at 65?',answer:9.33,tol:.3,unit:'dollars',
+  hint:'(1.07)^33.',step:4,stepName:'22 or 32',
+  why:'1.07^33 ≈ 9.3. The same dollar ends up worth about 9 times less, only because it sat 32 fewer years.'},
+ {q:'Why did a family’s $10,800 (birth to 18) end up worth more at 65 than $79,200 saved from 32 to 65?',choices:['The family’s dollars sat in the market for many more years','The family picked better stocks','The person who started at 32 paid higher fees','Saving at 32 is not allowed in a Roth IRA'],answer:0,
+  hint:'Both used the same index fund and the same history.',step:4,stepName:'22 or 32',
+  why:'Same fund, same history. The difference is years: dollars put in before 18 grew for up to 65 years; dollars put in after 32 grew for 33 years at most.'},
+ {q:'What happens to a Trump Account when the child turns 18?',choices:['It is treated like a traditional IRA: withdrawals are taxed, and usually penalized before 59½','The government takes the $1,000 back','It must be spent by age 19','It turns into cash automatically'],answer:0,
+  hint:'Step 2, at age 65, explains it.',step:2,stepName:'the $1,000 account',
+  why:'At 18 the account generally follows traditional IRA rules. Money taken out is taxed as income, and early withdrawals usually owe a 10% penalty unless an exception applies.'}]});

@@ -1,0 +1,21 @@
+/* Test yourself questions for "What if there's nothing to invest?" Steps are 1-based story steps. 2026 rules. */
+TestYourself.mount({lab:'FinanceLab',id:'nothing',title:'Raider FinanceLab · What if there’s nothing to invest?',el:'#ty',scrollTo:'#story',go:i=>window.Story.go(i),
+ questions:[
+ {q:'Using the 2026 formula, what is the monthly Social Security benefit at 67 for someone whose average monthly pay was $2,000? (90% of the first $1,286, plus 32% of the rest up to $7,749)',answer:1385.88,tol:1,unit:'$ a month',
+  hint:'0.90 × 1,286 + 0.32 × (2,000 − 1,286).',step:4,stepName:'the backup plan',
+  why:'0.90 × 1,286 = 1,157.40, and 0.32 × 714 = 228.48. Total: $1,385.88 a month, about 69% of that pay.'},
+ {q:'Who gets a bigger SHARE of their pay replaced by Social Security?',choices:['Someone who averaged $1,000 a month (about 90%)','Someone who averaged $8,000 a month (about 41%)','Both get the same share','Nobody: it pays a flat amount'],answer:0,
+  hint:'The first dollars are replaced at 90¢, later ones at 32¢ and 15¢.',step:4,stepName:'the backup plan',
+  why:'$1,000 a month is all in the 90¢ room: $900, or 90%. $8,000 a month gets $3,263.21, more dollars but only about 41%.'},
+ {q:'If only 83% of benefits could be paid after 2034, what would a $2,084 monthly benefit become?',answer:1729.72,tol:1,unit:'$ a month',
+  hint:'2,084 × 0.83.',step:4,stepName:'the backup plan',
+  why:'2,084 × 0.83 = $1,729.72, about $354 less each month.'},
+ {q:'Starting in 2027, you save $20 a month and qualify for the full Saver’s Match. How much goes into your account in a year, counting the match?',answer:360,tol:1,unit:'$',
+  hint:'$20 × 12, plus 50% of that.',step:6,stepName:'what helps',
+  why:'$240 of your money plus a $120 match = $360 a year.'},
+ {q:'The market rises 20% in a year. The bottom half of households owns about 1% of stock held outside retirement accounts. About what share of those gains goes to the bottom half?',choices:['About 1%','About 20%','About half','All of it'],answer:0,
+  hint:'Gains go to whoever owns the stock, in proportion to how much they own.',step:1,stepName:'who owns the stock',
+  why:'Every owner gains the same 20%, so the gains split the same way ownership does: about 1% to the bottom half, about half to the top 1%.'},
+ {q:'About 70% of jobs in Peru and Ecuador are informal. What does informal work NOT come with?',choices:['Legal protection and social security, such as a pension or unemployment pay','Any pay at all','Hard work','Neighbors who help'],answer:0,
+  hint:'Step 5: look at which layers are empty for the informal-work family.',step:5,stepName:'layers of insulation',
+  why:'The ILO defines informal work as work without legal protection or social security benefits. People still work hard and help each other, but there is no pension or unemployment insurance behind them.'}]});

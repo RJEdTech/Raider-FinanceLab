@@ -327,6 +327,7 @@ Story.start({
 
   {rail:'Every 20 years',title:'Every stretch since 1934 at once',live:true,
    links:[{t:'Investor.gov: compound interest calculator',u:'https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator',d:'the U.S. SEC’s free calculator'},
+     {t:'Who gets a head start?',u:'headstart.html',d:'Trump Accounts, a Roth IRA, 22 vs 32'},{t:'What if there’s nothing to invest?',u:'nothing.html',d:'Social Security and layers of insulation'},
      {t:'Robert Shiller’s market data',u:'https://shillerdata.com/',d:'the stock data in this game'},{t:'FRED: 3-month Treasury bill rate',u:'https://fred.stlouisfed.org/series/TB3MS',d:'the cash data'}],
    text:funText,
    alt:'A one-year stretch is like one game: a good team can lose. A 20-year stretch is like a whole career: the bad games are still in there, but they are outnumbered. The dots get closer together because good and bad years average out over a long stretch.',
