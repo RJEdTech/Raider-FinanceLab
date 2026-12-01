@@ -105,11 +105,11 @@ const LAYERS=[{k:'save',l:'Savings for emergencies',fact:'Money set aside is the
   {k:'fam',l:'Family who can lend or give',fact:'Relatives with money to spare are a layer you are born into, not one you earn.'},
   {k:'health',l:'Health insurance',fact:'Insurance turns a huge medical bill into a smaller, known one.'},
   {k:'job',l:'Retirement plan at work',fact:'Offered to 91% of the highest-paid quarter of U.S. jobs, but only 49% of the lowest-paid quarter (BLS data, 2025).'},
-  {k:'ui',l:'Unemployment insurance',fact:'Pays part of lost wages after a layoff from a formal job. Informal work comes with none (ILO definition of informal work).'},
+  {k:'ui',l:'Unemployment insurance',fact:'Pays part of lost pay after a layoff, only for reported wages. In Colorado it pays roughly half to 60% of past pay, capped near $884 a week, for up to 26 weeks. Many jobless workers never get it: in 2024, fewer than 9% in Kentucky and nearly 59% in Minnesota (U.S. Labor Department data). And half of a small paycheck may not cover rent: half of $3,000 is $1,500; half of $9,000 is $4,500. Informal work comes with none.'},
   {k:'ss',l:'Social Security or a public pension',fact:'Covers about 94% of U.S. workers. In Peru and Ecuador about 70% of jobs are informal, with no social security attached (ILO, 2025). In Latin America and the Caribbean, 34.5% of people over 65 have no work income and no pension (ILO, 2021).'},
   {k:'comm',l:'Neighbors and community',fact:'Families who share food, work and childcare by necessity carry each other through a lot. It is real and strong, and it cannot carry a big shock alone.'}];
 const HOUSE=[{l:'Many layers',sub:'like many RJ families',v:{save:'y',fam:'y',health:'y',job:'y',ui:'y',ss:'y',comm:'y'}},
-  {l:'Hourly pay, no plan at work',sub:'a U.S. family',v:{save:'p',fam:'p',health:'p',job:'n',ui:'y',ss:'y',comm:'y'}},
+  {l:'Hourly pay, no plan at work',sub:'a U.S. family',v:{save:'p',fam:'p',health:'p',job:'n',ui:'p',ss:'y',comm:'y'}},
   {l:'Informal work',sub:'like many families met on immersion',v:{save:'n',fam:'p',health:'p',job:'n',ui:'n',ss:'n',comm:'y'}}];
 const SHOCK={car:{l:'Car repair: $1,200',by:['save','fam','comm']},layoff:{l:'Out of work for 3 months',by:['save','ui','fam','comm']},
   er:{l:'An emergency room visit',by:['health','save','fam','comm']},old:{l:'Too old to work',by:['job','ss','fam','comm']}};

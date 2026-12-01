@@ -1,0 +1,21 @@
+/* Test yourself questions for "Who really gains? Think again." Steps are 1-based story steps. */
+TestYourself.mount({lab:'FinanceLab',id:'whogains',title:'Raider FinanceLab · Who really gains? Think again',el:'#ty',scrollTo:'#story',go:i=>window.Story.go(i),
+ questions:[
+ {q:'A group owns 50% of all the stock and the stock rises by $2 trillion. How many dollars of that rise go to the group?',answer:1e12,tol:1e9,unit:'$',
+  hint:'Gains split the same way ownership does: 50% of $2 trillion.',step:1,stepName:'a rising tide',
+  why:'0.50 × $2,000,000,000,000 = $1,000,000,000,000: one trillion dollars. Same percent rise for everyone; very different dollars.'},
+ {q:'A $5 billion gift goes into a $75 trillion market. What percent of the market is that?',answer:0.00667,tol:0.0005,unit:'%',
+  hint:'5 ÷ 75,000, then × 100.',step:2,stepName:'a big gift',
+  why:'$5 billion ÷ $75,000 billion = 0.0000667, which is about 0.0067%. Tiny next to the whole market.'},
+ {q:'What does “insider trading” mean?',choices:['Buying or selling based on important information the public doesn’t have yet','Any stock trade by a member of Congress','Beating the S&P 500 in a year','Trading through a broker inside the U.S.'],answer:0,
+  hint:'Step 3 starts with the definition.',step:3,stepName:'who knows first',
+  why:'It is trading on material, nonpublic information, and it is illegal for everyone. Owning or trading stock, or beating the market, is not insider trading by itself.'},
+ {q:'You buy “yes” shares at 20¢ with $1,000, and the event happens. What is your profit?',answer:4000,tol:1,unit:'$',
+  hint:'Shares = 1,000 ÷ 0.20. Each pays $1, and you paid 20¢ for each.',step:5,stepName:'betting on secrets',
+  why:'5,000 shares × $1 = $5,000 back. Minus the $1,000 you paid = $4,000 profit. If it hadn’t happened, you would lose the $1,000.'},
+ {q:'A charity spends 15% of a $100 gift running itself, and 7.5% of the rest is stolen. How much reaches the program?',answer:78.625,tol:0.05,unit:'$',
+  hint:'100 × (1 − 0.15) × (1 − 0.075).',step:6,stepName:'“they’ll steal it”',
+  why:'$100 × 0.85 = $85; $85 × 0.925 = $78.63. Most of the gift still reaches the program.'},
+ {q:'GiveWell estimates about $5,500 per life saved through bed nets. About how many lives might $11,000 save?',answer:2,tol:0.05,unit:'lives',
+  hint:'11,000 ÷ 5,500.',step:7,stepName:'follow a dollar',
+  why:'About 2, on average. It is an estimate, and critics remind us to ask who decides and what isn’t being counted.'}]});
