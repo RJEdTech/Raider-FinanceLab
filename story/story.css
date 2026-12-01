@@ -174,3 +174,10 @@ body.st-teach .st-pred{grid-template-columns:repeat(2,minmax(0,1fr))}
 .st-links ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .st-links a{color:#1f5fa8;font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .st-links span{color:#55555d}
+
+/* Check it yourself: the sources for this step, right under its words (Dec 1, 2026) */
+.st-srcs{margin:8px 0 4px;padding:7px 10px;border-left:4px solid #6b7280;background:#f4f5f7;border-radius:6px;font-size:13.5px;line-height:1.4}
+.st-srcs b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#45474d;margin-bottom:3px}
+.st-srcs ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.st-srcs a{color:#1f5fa8;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.st-srcs span{color:#55555d}

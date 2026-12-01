@@ -296,7 +296,7 @@ Story.start({
    enter(S){S.v.demo={inv:1000,cash:0,tried:{},good:0,last:null,fl:null};S.v.mix=100;},
    draw:demoDraw},
 
-  {rail:'Play 20 years',title:'Live 20 real years, one month at a time',live:true,patience:600,next:'See which years these were',
+  {rail:'Play 20 years',sources:[{"t": "Robert Shiller’s market data", "u": "https://shillerdata.com/", "d": "stocks, dividends, prices"}, {"t": "FRED: 3-month Treasury bill rate", "u": "https://fred.stlouisfed.org/series/TB3MS", "d": "the cash"}],title:'Live 20 real years, one month at a time',live:true,patience:600,next:'See which years these were',
    text:playText,
    alt:'Each month is a real month from history. Red is your money in the market, blue is your cash. You decide how much is in each. When the market falls hard, the game stops so you can decide, just like a real investor watching the news.',
    ui:[{type:'button',label:'▶ Start',pulse:true,act(S){S.v.g.running=true;},show:S=>!S.v.g.running&&S.v.g.t===0},
@@ -314,7 +314,7 @@ Story.start({
    enter(S){if(!S.v.g)newGame(S);S.v.mix=Math.round(share(S.v.g)*10)*10;},
    tick:playTick,draw:playDraw},
 
-  {rail:'The reveal',title:'Which years were they, and how did you do?',live:true,
+  {rail:'The reveal',sources:[{"t": "Robert Shiller’s market data", "u": "https://shillerdata.com/", "d": ""}, {"t": "FRED: 3-month Treasury bill rate", "u": "https://fred.stlouisfed.org/series/TB3MS", "d": ""}],title:'Which years were they, and how did you do?',live:true,
    text:revealText,
    alt:'Person A never sold, so A rode every drop down and every climb back up. Person B sold after a 20% drop and waited for the market to reach its old high again before buying back, so B missed the entire climb from the bottom back to the old high.',
    ui:[{type:'button',label:'📅 Show the years',pulse:true,act(S){S.v.rv=1;S.v.rvT=S.t;},show:S=>!S.v.rv},
@@ -325,7 +325,7 @@ Story.start({
    enter(S){if(!S.v.g||!S.v.g.done)finishFor(S);S.v.rv=S.v.rv||0;S.v.tw=S.v.tw||0;},
    draw:revealDraw},
 
-  {rail:'Every 20 years',title:'Every stretch since 1934 at once',live:true,
+  {rail:'Every 20 years',sources:[{"t": "Robert Shiller’s market data", "u": "https://shillerdata.com/", "d": ""}, {"t": "FRED: 3-month Treasury bill rate", "u": "https://fred.stlouisfed.org/series/TB3MS", "d": ""}],title:'Every stretch since 1934 at once',live:true,
    links:[{t:'Investor.gov: compound interest calculator',u:'https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator',d:'the U.S. SEC’s free calculator'},
      {t:'Who gets a head start?',u:'headstart.html',d:'Trump Accounts, a Roth IRA, 22 vs 32'},{t:'What if there’s nothing to invest?',u:'nothing.html',d:'Social Security and layers of insulation'},
      {t:'Robert Shiller’s market data',u:'https://shillerdata.com/',d:'the stock data in this game'},{t:'FRED: 3-month Treasury bill rate',u:'https://fred.stlouisfed.org/series/TB3MS',d:'the cash data'}],
