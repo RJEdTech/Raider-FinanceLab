@@ -21,4 +21,4 @@ TestYourself.mount({lab:'FinanceLab',id:'trickle',title:'Raider FinanceLab · Do
   why:'1.0 − 0.5 = +0.5 points. Before vs. after (1.0 − 2.0 = −1.0) would have blamed the cut for a slump that hit both states.'},
  {q:'Which of these is easiest to measure?',choices:['How many tax dollars each income group saved','How much faster the economy grew because of the cut','What wages would have been without the cut','How many jobs the cut created'],answer:0,
   hint:'Which one can you read straight off tax returns?',step:7,stepName:'hard to measure?',
-  why:'Who saved what is written in the law and on tax returns. The other three need a twin that never exists, so they must be estimated.'}]});
+  why:'Who saved what is written in the law and on tax returns, so it is known. The other three need a twin, so they must be estimated, and for the whole economy no good twin exists.'}]});
